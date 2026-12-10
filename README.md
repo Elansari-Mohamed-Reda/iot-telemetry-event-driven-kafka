@@ -88,7 +88,7 @@ Les moyennes apparaissent dans le flux SSE apres la fenetre de 10 secondes.
 mvn test
 ```
 
-Les 4 tests verifient l'agregation des temperatures, la validation des evenements et la topologie
+Les 5 tests verifient l'agregation des temperatures, la validation des evenements et la topologie
 Kafka Streams avec `TopologyTestDriver` (fenetre, cle de site, moyenne et nombre d'echantillons).
 L'execution complete avec un broker reel necessite Kafka (docker compose).
 
