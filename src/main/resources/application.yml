@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: telemetry-service
+  cloud:
+    stream:
+      bindings:
+        sensorReadingSupplier-out-0:
+          destination: telemetry-in
+          producer:
+            poller:
+              fixed-delay: 700
+        sensorReadingConsumer-in-0:
+          destination: telemetry-in
+          group: telemetry-logger
+        temperatureAnalytics-in-0:
+          destination: telemetry-in
+          group: telemetry-analytics
+        temperatureAnalytics-out-0:
+          destination: telemetry-analytics
+        analyticsSink-in-0:
+          destination: telemetry-analytics
+          group: telemetry-sse
+      kafka:
+        binder:
+          brokers: localhost:9092
+        streams:
+          binder:
+            configuration:
+              commit.interval.ms: 1000
+              default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+              default.value.serde: org.springframework.kafka.support.serializer.JsonSerde
+      function:
+        definition: sensorReadingSupplier;sensorReadingConsumer;temperatureAnalytics;analyticsSink
+
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    ma.enset.telemetry: INFO
